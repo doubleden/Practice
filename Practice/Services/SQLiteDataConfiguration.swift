@@ -55,7 +55,9 @@ extension DependencyValues {
 
 extension DatabaseWriter {
     func seed() throws {
+        
         try write { db in
+            guard try Game.fetchAll(db).isEmpty else { return }
             try db.seed {
                 Game.Draft(title: "Family gin rummy")
                 Game.Draft(title: "Weekly poker night")

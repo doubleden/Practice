@@ -10,7 +10,6 @@ import SQLiteData
 
 struct GamesView: View {
     @State var gamesVM: GamesViewModel
-    @State var isPresented: Bool = false
     
     var body: some View {
         List {
@@ -22,28 +21,29 @@ struct GamesView: View {
         .navigationTitle("Games")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(action: { /*gamesVM.show(sheet: .addGame)*/ isPresented.toggle() }) {
+                Button(action: { gamesVM.show(sheet: .addGame) }) {
                     Label("Add Game", systemImage: "plus")
                 }
             }
-        }
-        .sheet(isPresented: $isPresented) {
-            AddGameView(
-                addGameVM: AddGameViewModel(
-                    sheetCoordinator: SheetCoordinator()
-                )
-            )
         }
     }
 }
 
 #Preview {
+    @Previewable @State var sheetCoordinator = SheetCoordinator()
+    
     let _ = prepareDependencies {
         try! $0.bootstrapDatabase()
         try! $0.defaultDatabase.seed()
     }
     
+    
     NavigationStack {
-        GamesView(gamesVM: GamesViewModel(appCoordinator: AppCoordinator(), sheetCoordinator: SheetCoordinator()))
+        ZStack {
+            GamesView(gamesVM: GamesViewModel(appCoordinator: AppCoordinator(), sheetCoordinator: sheetCoordinator))
+        }
+        .sheet(item: $sheetCoordinator.activeSheet) { _ in
+            AddGameView(addGameVM: AddGameViewModel(sheetCoordinator: sheetCoordinator))
+        }
     }
 }

@@ -30,11 +30,12 @@ extension SheetCoordinator {
     }
 }
 
-// MARK: - Protocols
+// MARK: - GamesViewModel Protocols
 protocol GamesViewModelSheetCoordinatorProtocol {
     func show(sheet: SheetCoordinator.Sheet) 
 }
 
+// MARK: - AddGameViewModel Protocols
 protocol AddGameViewModelSheetCoordinatorProtocol {
     func dismiss()
 }
