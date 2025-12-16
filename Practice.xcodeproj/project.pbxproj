@@ -12,6 +12,15 @@
 		055F41D52EF18AF800C77BE6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 055F41CF2EF18AF800C77BE6 /* Assets.xcassets */; };
 		055F41D82EF18B2D00C77BE6 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41D72EF18B2D00C77BE6 /* AppCoordinator.swift */; };
 		055F41DA2EF18BE200C77BE6 /* SheetCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41D92EF18BE200C77BE6 /* SheetCoordinator.swift */; };
+		055F41DD2EF1911500C77BE6 /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 055F41DC2EF1911500C77BE6 /* SQLiteData */; };
+		055F41E22EF1919E00C77BE6 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41E12EF1919E00C77BE6 /* Game.swift */; };
+		055F41E42EF191F600C77BE6 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41E32EF191F600C77BE6 /* Player.swift */; };
+		055F41E72EF1C05500C77BE6 /* SQLiteDataConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41E62EF1C05500C77BE6 /* SQLiteDataConfiguration.swift */; };
+		055F41F12EF1C4B700C77BE6 /* GamesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F02EF1C4B700C77BE6 /* GamesView.swift */; };
+		055F41F32EF1C4BE00C77BE6 /* GamesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F22EF1C4BE00C77BE6 /* GamesViewModel.swift */; };
+		055F41F62EF1CA1B00C77BE6 /* AddGameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F52EF1CA1B00C77BE6 /* AddGameViewModel.swift */; };
+		055F41F82EF1CA2500C77BE6 /* AddGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F72EF1CA2500C77BE6 /* AddGameView.swift */; };
+		055F41FA2EF1DA5E00C77BE6 /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F92EF1DA5E00C77BE6 /* StorageService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +30,14 @@
 		055F41D12EF18AF800C77BE6 /* PracticeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeApp.swift; sourceTree = "<group>"; };
 		055F41D72EF18B2D00C77BE6 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		055F41D92EF18BE200C77BE6 /* SheetCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetCoordinator.swift; sourceTree = "<group>"; };
+		055F41E12EF1919E00C77BE6 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		055F41E32EF191F600C77BE6 /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		055F41E62EF1C05500C77BE6 /* SQLiteDataConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLiteDataConfiguration.swift; sourceTree = "<group>"; };
+		055F41F02EF1C4B700C77BE6 /* GamesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesView.swift; sourceTree = "<group>"; };
+		055F41F22EF1C4BE00C77BE6 /* GamesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesViewModel.swift; sourceTree = "<group>"; };
+		055F41F52EF1CA1B00C77BE6 /* AddGameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameViewModel.swift; sourceTree = "<group>"; };
+		055F41F72EF1CA2500C77BE6 /* AddGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameView.swift; sourceTree = "<group>"; };
+		055F41F92EF1DA5E00C77BE6 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -28,6 +45,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				055F41DD2EF1911500C77BE6 /* SQLiteData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -55,7 +73,11 @@
 			children = (
 				055F41D12EF18AF800C77BE6 /* PracticeApp.swift */,
 				055F41D02EF18AF800C77BE6 /* RootView.swift */,
+				055F41F42EF1C9FE00C77BE6 /* AddGameScreen */,
+				055F41EF2EF1C4A500C77BE6 /* GamesScreen */,
 				055F41D62EF18B2000C77BE6 /* Coordinators */,
+				055F41E02EF1915200C77BE6 /* Models */,
+				055F41E52EF1C02700C77BE6 /* Services */,
 				055F41CF2EF18AF800C77BE6 /* Assets.xcassets */,
 			);
 			path = Practice;
@@ -68,6 +90,42 @@
 				055F41D92EF18BE200C77BE6 /* SheetCoordinator.swift */,
 			);
 			path = Coordinators;
+			sourceTree = "<group>";
+		};
+		055F41E02EF1915200C77BE6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				055F41E12EF1919E00C77BE6 /* Game.swift */,
+				055F41E32EF191F600C77BE6 /* Player.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		055F41E52EF1C02700C77BE6 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				055F41E62EF1C05500C77BE6 /* SQLiteDataConfiguration.swift */,
+				055F41F92EF1DA5E00C77BE6 /* StorageService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		055F41EF2EF1C4A500C77BE6 /* GamesScreen */ = {
+			isa = PBXGroup;
+			children = (
+				055F41F02EF1C4B700C77BE6 /* GamesView.swift */,
+				055F41F22EF1C4BE00C77BE6 /* GamesViewModel.swift */,
+			);
+			path = GamesScreen;
+			sourceTree = "<group>";
+		};
+		055F41F42EF1C9FE00C77BE6 /* AddGameScreen */ = {
+			isa = PBXGroup;
+			children = (
+				055F41F72EF1CA2500C77BE6 /* AddGameView.swift */,
+				055F41F52EF1CA1B00C77BE6 /* AddGameViewModel.swift */,
+			);
+			path = AddGameScreen;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -87,6 +145,7 @@
 			);
 			name = Practice;
 			packageProductDependencies = (
+				055F41DC2EF1911500C77BE6 /* SQLiteData */,
 			);
 			productName = Practice;
 			productReference = 055F41C12EF18AEA00C77BE6 /* Practice.app */;
@@ -116,6 +175,9 @@
 			);
 			mainGroup = 055F41B82EF18AEA00C77BE6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				055F41DB2EF1911500C77BE6 /* XCRemoteSwiftPackageReference "sqlite-data" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 055F41C22EF18AEA00C77BE6 /* Products */;
 			projectDirPath = "";
@@ -143,9 +205,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				055F41D82EF18B2D00C77BE6 /* AppCoordinator.swift in Sources */,
+				055F41FA2EF1DA5E00C77BE6 /* StorageService.swift in Sources */,
+				055F41E22EF1919E00C77BE6 /* Game.swift in Sources */,
+				055F41F62EF1CA1B00C77BE6 /* AddGameViewModel.swift in Sources */,
+				055F41F32EF1C4BE00C77BE6 /* GamesViewModel.swift in Sources */,
+				055F41F82EF1CA2500C77BE6 /* AddGameView.swift in Sources */,
+				055F41F12EF1C4B700C77BE6 /* GamesView.swift in Sources */,
 				055F41D32EF18AF800C77BE6 /* RootView.swift in Sources */,
 				055F41DA2EF18BE200C77BE6 /* SheetCoordinator.swift in Sources */,
+				055F41E42EF191F600C77BE6 /* Player.swift in Sources */,
 				055F41D42EF18AF800C77BE6 /* PracticeApp.swift in Sources */,
+				055F41E72EF1C05500C77BE6 /* SQLiteDataConfiguration.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -369,6 +439,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		055F41DB2EF1911500C77BE6 /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/sqlite-data";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		055F41DC2EF1911500C77BE6 /* SQLiteData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 055F41DB2EF1911500C77BE6 /* XCRemoteSwiftPackageReference "sqlite-data" */;
+			productName = SQLiteData;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 055F41B92EF18AEA00C77BE6 /* Project object */;
 }

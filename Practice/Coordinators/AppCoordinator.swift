@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import Observation
 
-final class AppCoordinator: ObservableObject {
-    @Published var navigationPath = NavigationPath()
+@Observable
+final class AppCoordinator {
+    var navigationPath = NavigationPath()
     
     func push(_ page: Page) {
         navigationPath.append(page)
@@ -27,7 +29,7 @@ extension AppCoordinator {
 }
 
 // MARK: - ViewModels Protocols
-protocol CalendarViewModelAppCoordinatorProtocol {
+protocol GamesViewModelAppCoordinatorProtocol {
     func navigateToPage(_ page: AppCoordinator.Page)
 }
 

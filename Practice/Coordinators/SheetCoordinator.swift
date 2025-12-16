@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import Observation
 
-final class SheetCoordinator: ObservableObject {
-    @Published var activeSheet: Sheet?
+@Observable
+final class SheetCoordinator {
+    var activeSheet: Sheet?
     
     func present(_ sheet: Sheet) {
         activeSheet = sheet
@@ -22,14 +24,17 @@ final class SheetCoordinator: ObservableObject {
 // MARK: - Enum Sheet
 extension SheetCoordinator {
     enum Sheet: Identifiable {
-        case eventDetails
-        case workoutDetails
+        case addGame
         
         var id: UUID { UUID() }
     }
 }
 
 // MARK: - Protocols
-protocol DayInfoViewModelSheetCoordinator {
-    func show(_ sheet: SheetCoordinator.Sheet)
+protocol GamesViewModelSheetCoordinatorProtocol {
+    func show(sheet: SheetCoordinator.Sheet) 
+}
+
+protocol AddGameViewModelSheetCoordinatorProtocol {
+    func dismiss()
 }

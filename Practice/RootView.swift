@@ -8,12 +8,19 @@
 import SwiftUI
 
 struct RootView: View {
-    @StateObject private var appCoordinator = AppCoordinator()
-    @StateObject private var sheetCoordinator = SheetCoordinator()
+    @State private var appCoordinator = AppCoordinator()
+    @State private var sheetCoordinator = SheetCoordinator()
     
     var body: some View {
         NavigationStack(path: $appCoordinator.navigationPath) {
-            EmptyView()
+            ZStack {
+                GamesView(
+                    gamesVM: GamesViewModel(
+                        appCoordinator: appCoordinator,
+                        sheetCoordinator: sheetCoordinator
+                    )
+                )
+            }
             .navigationDestination(
                 for: AppCoordinator.Page.self
             ) { page in
@@ -24,10 +31,12 @@ struct RootView: View {
             }
             .sheet(item: $sheetCoordinator.activeSheet) { sheet in
                 switch sheet {
-                case .eventDetails:
-                    EmptyView()
-                case .workoutDetails:
-                    EmptyView()
+                case .addGame:
+                    AddGameView(
+                        addGameVM: AddGameViewModel(
+                            sheetCoordinator: sheetCoordinator
+                        )
+                    )
                 }
             }
         }
