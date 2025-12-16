@@ -32,10 +32,8 @@ struct AddGameView: View {
                 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") {
-                        Task {
-                            try await addGameVM.saveGame()
-                            addGameVM.dismiss()
-                        }
+                        addGameVM.saveGame()
+                        addGameVM.dismiss()
                     }
                     .disabled(addGameVM.gameTitle.isEmpty)
                 }

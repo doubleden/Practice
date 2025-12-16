@@ -15,7 +15,7 @@ final class AddGameViewModel {
     var gameTitle = ""
     
     @ObservationIgnored
-    @Dependency(\.storageService) var storageService
+    @Dependency(\.defaultDatabase) private var database
     
     private let sheetCoordinator: SheetCoordinator
     
@@ -23,13 +23,13 @@ final class AddGameViewModel {
         self.sheetCoordinator = sheetCoordinator
     }
     
-    func saveGame() async throws {
-        let draft = Game.Draft(title: gameTitle)
-        
-        try await storageService.write { db in
-            try Game
-                .insert { draft }
-                .execute(db)
+    func saveGame() {
+        withErrorReporting {
+            try database.write { db in
+                try Game
+                    .insert { Game.Draft(title: gameTitle) }
+                    .execute(db)
+            }
         }
     }
 }

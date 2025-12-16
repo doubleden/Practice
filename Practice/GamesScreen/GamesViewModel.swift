@@ -16,7 +16,7 @@ final class GamesViewModel {
     @FetchAll(animation: .linear) var games: [Game]
     
     @ObservationIgnored
-    @Dependency(\.storageService) var storageService
+    @Dependency(\.defaultDatabase) private var database
     
     var sheetCoordinator: SheetCoordinator
     private let appCoordinator: AppCoordinator
@@ -26,12 +26,13 @@ final class GamesViewModel {
         self.sheetCoordinator = sheetCoordinator
     }
     
-    func deleteGame(at offsets: IndexSet) async throws {
-        let games = games
-        try await storageService.write { db in
-            try Game.find(offsets.map { games[$0].id })
-                .delete()
-                .execute(db)
+    func deleteGame(at offsets: IndexSet) {
+        withErrorReporting {
+            try database.write { db in
+                try Game.find(offsets.map { games[$0].id })
+                    .delete()
+                    .execute(db)
+            }
         }
     }
 }

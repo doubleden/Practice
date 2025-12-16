@@ -20,7 +20,6 @@
 		055F41F32EF1C4BE00C77BE6 /* GamesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F22EF1C4BE00C77BE6 /* GamesViewModel.swift */; };
 		055F41F62EF1CA1B00C77BE6 /* AddGameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F52EF1CA1B00C77BE6 /* AddGameViewModel.swift */; };
 		055F41F82EF1CA2500C77BE6 /* AddGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F72EF1CA2500C77BE6 /* AddGameView.swift */; };
-		055F41FA2EF1DA5E00C77BE6 /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055F41F92EF1DA5E00C77BE6 /* StorageService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,7 +36,6 @@
 		055F41F22EF1C4BE00C77BE6 /* GamesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesViewModel.swift; sourceTree = "<group>"; };
 		055F41F52EF1CA1B00C77BE6 /* AddGameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameViewModel.swift; sourceTree = "<group>"; };
 		055F41F72EF1CA2500C77BE6 /* AddGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameView.swift; sourceTree = "<group>"; };
-		055F41F92EF1DA5E00C77BE6 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,9 +71,9 @@
 			children = (
 				055F41D12EF18AF800C77BE6 /* PracticeApp.swift */,
 				055F41D02EF18AF800C77BE6 /* RootView.swift */,
+				055F41D62EF18B2000C77BE6 /* Coordinators */,
 				055F41F42EF1C9FE00C77BE6 /* AddGameScreen */,
 				055F41EF2EF1C4A500C77BE6 /* GamesScreen */,
-				055F41D62EF18B2000C77BE6 /* Coordinators */,
 				055F41E02EF1915200C77BE6 /* Models */,
 				055F41E52EF1C02700C77BE6 /* Services */,
 				055F41CF2EF18AF800C77BE6 /* Assets.xcassets */,
@@ -105,7 +103,6 @@
 			isa = PBXGroup;
 			children = (
 				055F41E62EF1C05500C77BE6 /* SQLiteDataConfiguration.swift */,
-				055F41F92EF1DA5E00C77BE6 /* StorageService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -205,7 +202,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				055F41D82EF18B2D00C77BE6 /* AppCoordinator.swift in Sources */,
-				055F41FA2EF1DA5E00C77BE6 /* StorageService.swift in Sources */,
 				055F41E22EF1919E00C77BE6 /* Game.swift in Sources */,
 				055F41F62EF1CA1B00C77BE6 /* AddGameViewModel.swift in Sources */,
 				055F41F32EF1C4BE00C77BE6 /* GamesViewModel.swift in Sources */,

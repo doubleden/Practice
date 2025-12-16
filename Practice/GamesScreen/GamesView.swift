@@ -10,25 +10,29 @@ import SQLiteData
 
 struct GamesView: View {
     @State var gamesVM: GamesViewModel
+    @State var isPresented: Bool = false
     
     var body: some View {
         List {
             ForEach(gamesVM.games) { game in
                 Text(game.title)
             }
-            .onDelete { offset in
-                Task {
-                    try await gamesVM.deleteGame(at: offset)
-                }
-            }
+            .onDelete(perform: gamesVM.deleteGame)
         }
         .navigationTitle("Games")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(action: { gamesVM.show(sheet: .addGame) }) {
+                Button(action: { /*gamesVM.show(sheet: .addGame)*/ isPresented.toggle() }) {
                     Label("Add Game", systemImage: "plus")
                 }
             }
+        }
+        .sheet(isPresented: $isPresented) {
+            AddGameView(
+                addGameVM: AddGameViewModel(
+                    sheetCoordinator: SheetCoordinator()
+                )
+            )
         }
     }
 }
