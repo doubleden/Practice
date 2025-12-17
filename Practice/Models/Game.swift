@@ -9,7 +9,7 @@ import Foundation
 import SQLiteData
 
 @Table
-struct Game: Identifiable {
+struct Game: Identifiable, Hashable {
     let id: UUID
     let title: String
 }

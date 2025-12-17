@@ -18,7 +18,7 @@ final class GamesViewModel {
     @ObservationIgnored
     @Dependency(\.defaultDatabase) private var database
     
-    var sheetCoordinator: SheetCoordinator
+    private let sheetCoordinator: SheetCoordinator
     private let appCoordinator: AppCoordinator
     
     init(appCoordinator: AppCoordinator, sheetCoordinator: SheetCoordinator) {

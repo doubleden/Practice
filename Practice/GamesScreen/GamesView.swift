@@ -14,7 +14,15 @@ struct GamesView: View {
     var body: some View {
         List {
             ForEach(gamesVM.games) { game in
-                Text(game.title)
+                Button(action: { gamesVM.navigateToPage(.game(game)) }) {
+                    HStack {
+                        Text(game.title)
+                        Spacer()
+                        Text("2")
+                        Image(systemName: "person.2.fill")
+                            .foregroundStyle(Color(.gray))
+                    }
+                }
             }
             .onDelete(perform: gamesVM.deleteGame)
         }

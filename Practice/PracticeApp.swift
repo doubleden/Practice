@@ -14,7 +14,7 @@ struct PracticeApp: App {
         prepareDependencies {
             do {
                 try $0.bootstrapDatabase()
-//                try $0.defaultDatabase.seed()
+                try $0.defaultDatabase.seed()
             } catch {
                 fatalError("Error initializing database: \(error)")
             }

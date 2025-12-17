@@ -24,15 +24,16 @@ final class AppCoordinator {
 // MARK: - Enum Page
 extension AppCoordinator {
     enum Page: Hashable {
-        case dayInfo
+        case game(Game)
     }
 }
 
-// MARK: - ViewModels Protocols
+// MARK: - GamesViewModel Protocols
 protocol GamesViewModelAppCoordinatorProtocol {
     func navigateToPage(_ page: AppCoordinator.Page)
 }
 
-protocol DayInfoViewModelAppCoordinatorProtocol {
+// MARK: - GameViewModel Protocols
+protocol GameViewModelAppCoordinatorProtocol {
     func navigateBackToRoot()
 }

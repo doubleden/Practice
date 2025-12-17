@@ -7,9 +7,8 @@
 
 import Foundation
 import SQLiteData
-import Dependencies
 
-fileprivate func appDatabase() throws -> any DatabaseWriter {
+func appDatabase() throws -> any DatabaseWriter {
     let database = try SQLiteData.defaultDatabase()
     var migrator = DatabaseMigrator()
     #if DEBUG
@@ -55,13 +54,16 @@ extension DependencyValues {
 
 extension DatabaseWriter {
     func seed() throws {
-        
         try write { db in
             guard try Game.fetchAll(db).isEmpty else { return }
             try db.seed {
-                Game.Draft(title: "Family gin rummy")
-                Game.Draft(title: "Weekly poker night")
-                Game.Draft(title: "Mahjong with grandma")
+                Game.Draft(id: UUID(1), title: "Family gin rummy")
+                Game.Draft(id: UUID(2), title: "Weekly poker night")
+                Game.Draft(id: UUID(3), title: "Mahjong with grandma")
+                
+                Player.Draft(gameId: UUID(1), name: "Blob", score: 20)
+                Player.Draft(gameId: UUID(2), name: "Blob Jr", score: 2)
+                Player.Draft(gameId: UUID(3), name: "Blob Sr", score: 50)
             }
         }
     }

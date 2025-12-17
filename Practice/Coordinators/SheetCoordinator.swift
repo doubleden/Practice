@@ -39,3 +39,8 @@ protocol GamesViewModelSheetCoordinatorProtocol {
 protocol AddGameViewModelSheetCoordinatorProtocol {
     func dismiss()
 }
+
+// MARK: - GamesViewModel Protocols
+protocol GameViewModelSheetCoordinatorProtocol {
+    
+}

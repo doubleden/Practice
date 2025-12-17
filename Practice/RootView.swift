@@ -25,8 +25,14 @@ struct RootView: View {
                 for: AppCoordinator.Page.self
             ) { page in
                 switch page {
-                case .dayInfo:
-                    EmptyView()
+                case .game(let game):
+                    GameView(
+                        gameVM: GameViewModel(
+                            game: game,
+                            appCoordinator: appCoordinator,
+                            sheetCoordinator: sheetCoordinator
+                        )
+                    )
                 }
             }
             .sheet(item: $sheetCoordinator.activeSheet) { sheet in
