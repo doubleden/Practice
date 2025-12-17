@@ -12,8 +12,8 @@ import SQLiteData
 @MainActor
 @Observable
 final class GamesViewModel {
-    @ObservationIgnored
-    @FetchAll(animation: .linear) var games: [Game]
+    
+    @ObservationIgnored @FetchAll var rows: [Row]
     
     @ObservationIgnored
     @Dependency(\.defaultDatabase) private var database
@@ -29,11 +29,38 @@ final class GamesViewModel {
     func deleteGame(at offsets: IndexSet) {
         withErrorReporting {
             try database.write { db in
-                try Game.find(offsets.map { games[$0].id })
+                try Game.find(offsets.map { rows[$0].game.id })
                     .delete()
                     .execute(db)
             }
         }
+    }
+    
+    func loadQuery() async {
+        await withErrorReporting {
+            try await $rows.load(
+              Game
+                .group(by: \.id)
+                .leftJoin(Player.all) { $0.id.eq($1.gameId) }
+                .order { $1.count().desc() }
+                .select {
+                  Row.Columns(
+                    game: $0,
+                    playersCount: $1.count()
+                  )
+                },
+              animation: .default
+            )
+            .task
+        }
+    }
+    
+}
+
+extension GamesViewModel {
+    @Selection struct Row {
+        let game: Game
+        let playersCount: Int
     }
 }
 

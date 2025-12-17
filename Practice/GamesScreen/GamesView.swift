@@ -13,14 +13,16 @@ struct GamesView: View {
     
     var body: some View {
         List {
-            ForEach(gamesVM.games) { game in
-                Button(action: { gamesVM.navigateToPage(.game(game)) }) {
+            ForEach(gamesVM.rows, id: \.game.id) { row in
+                Button(action: { gamesVM.navigateToPage(.game(row.game)) }) {
                     HStack {
-                        Text(game.title)
+                        Text(row.game.title)
                         Spacer()
-                        Text("2")
-                        Image(systemName: "person.2.fill")
-                            .foregroundStyle(Color(.gray))
+                        Group {
+                            Text(row.playersCount.formatted())
+                            Image(systemName: "person.2.fill")
+                        }
+                        .foregroundStyle(Color(.gray))
                     }
                 }
             }
@@ -33,6 +35,9 @@ struct GamesView: View {
                     Label("Add Game", systemImage: "plus")
                 }
             }
+        }
+        .task {
+            await gamesVM.loadQuery()
         }
     }
 }

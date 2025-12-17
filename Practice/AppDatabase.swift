@@ -9,6 +9,14 @@ import Foundation
 import SQLiteData
 
 func appDatabase() throws -> any DatabaseWriter {
+    var configuration = Configuration()
+    configuration.prepareDatabase { db in
+        #if DEBUG
+        db.trace {
+            print($0.expandedDescription)
+        }
+        #endif
+    }
     let database = try SQLiteData.defaultDatabase()
     var migrator = DatabaseMigrator()
     #if DEBUG
